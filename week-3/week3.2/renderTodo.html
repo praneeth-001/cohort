@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>render Todo</title>
+</head>
+<body>
+    <input type="text" placeholder="type here.....">
+    <button onclick="addtodo()">addTodo</button>
+    <button onclick="deletefirsttodo()">deleteFirstTodo</button>
+    <button onclick="deletelasttodo()">deleteLastTodo</button>
+
+    <div id="addtodos"></div>
+    <script>
+         let todos=[];
+         let k=0;
+        function addtodo()
+        {
+            k=k+1;
+            todos.push({
+                title: document.querySelector("input").value,
+                id: k
+            });
+            
+            render();
+
+        }
+        function deletefirsttodo()
+        {
+            todos.splice(0,1);
+            render();
+
+        }
+        function deletelasttodo()
+        {
+            todos.splice(todos.length-1,1);
+            render();
+            
+        }
+        function deletetodo(m)  //should be deleting the array element based on the id whichis index here
+        {
+            const index = todos.findIndex(todo => todo.id === m);
+            todos.splice(index,1);
+            
+            
+            render();
+        }
+        function render()
+        {
+            document.getElementById("addtodos").innerHTML="";
+            for(let i=0;i<todos.length;i++)
+            {
+                const todo=todos[i];
+                let x=document.createElement("div");
+                let a=document.createElement("span");
+                let b=document.createElement("button");
+                x.setAttribute("id","todo-"+todo.id);
+                a.innerHTML=todo.title;
+                b.innerHTML="delete";
+                let z1=(todo.id);
+                b.setAttribute("onclick","deletetodo("+z1+")");
+                x.appendChild(a);
+                x.appendChild(b);
+                document.getElementById("addtodos").appendChild(x);
+            }
+
+        }
+    </script>
+</body>
+</html>

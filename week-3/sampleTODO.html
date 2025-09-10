@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div id="todo-1">
+        <h3>wakeup at 5AM</h3>
+        <button onclick="deleteTodo(1)">delete</button>
+    </div>
+    <div id="todo-2">
+        <h3>get ready for the gym</h3>
+        <button onclick="deleteTodo(2)">delete</button>
+    </div>
+    <div id="addTodo">
+    </div>
+    <div>
+        <input type="text" placeholder="enter todo here....">
+        <button onclick="addtodo()">add TODO</button>
+    </div>
+    <script>
+        let x=3;
+        function deleteTodo(index){
+           let x=document.getElementById("todo-"+index);
+           x.parentNode.removeChild(x);
+        }
+        function deletetodo(index)
+        {
+            let f=document.getElementById("todo-"+index);
+            f.parentNode.removeChild(f);
+        }
+        function addtodo()
+        {
+            let a=document.querySelector("input");
+             
+            let c=document.createElement("div");
+            let d=document.createElement("h3");
+            let deletebutton=document.createElement("button");
+            deletebutton.textContent="delete";
+            deletebutton.setAttribute("onClick","deletetodo("+x+")");
+            d.innerHTML=a.value;
+            
+            
+            c.setAttribute("id","todo-"+x);
+            c.appendChild(d);
+            c.appendChild(deletebutton);
+           
+            
+            
+            document.getElementById("addTodo").appendChild(c);
+
+            x=x+1;
+
+        }
+
+
+    </script>
+</body>
+</html>
